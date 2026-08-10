@@ -1,9 +1,25 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_project/core/theme/theme.dart';
-import 'package:flutter_project/feature/auth/presentation/pages/signup_page.dart';
+import 'package:flutter_project/feature/auth/presentation/bloc/auth_bloc.dart';
+import 'package:flutter_project/feature/auth/presentation/pages/login_page.dart';
+import 'package:flutter_project/init_dependencies.dart';
 
-void main() {
-  runApp(const MyApp());
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await init_dependencies();
+  // final authRemoteDataSource = AuthRemoteDataSourceImpl(supabaseClient);
+  // final authRepository = AuthRepositoryImpl(authRemoteDataSource);
+  // final userSignUp = UserSignUp(authRepository);
+
+  runApp(MultiBlocProvider(
+    providers: [
+      BlocProvider(create: (_) => serviceLocator<AuthBloc>() ),
+    ],
+    child: const MyApp(),
+  ));
 }
 
 class MyApp extends StatelessWidget {
@@ -16,7 +32,7 @@ class MyApp extends StatelessWidget {
       title: 'Flutter Demo',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.darkThemeMode,
-      home: const SignupPage(),
+      home: const LoginPage(),
     );
   }
 }
