@@ -34,36 +34,16 @@ class _SignupPageState extends State<SignupPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(),
-      body: BlocListener<AuthBloc, AuthState>(
-        listener: (context, state) {
-          if (state is AuthFailure) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(state.message),
-                backgroundColor: Colors.red,
-              ),
-            );
-          } else if (state is AuthSuccess) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('Sign up successful!')),
-            );
-            Navigator.pushAndRemoveUntil(
-              context,
-              LoginPage.route(),
-              (route) => false,
-            );
-          }
-        },
-        child: Padding(
+      body: 
+         Padding(
           padding: const EdgeInsets.all(15.0),
           child: BlocConsumer<AuthBloc, AuthState>(
             listener: (context, state) {
-              // TODO: implement listener
+              if (state is AuthFailure) {
+                showSnackBar(context, state.message);
+              }
             },
             builder: (context, state) {
-              if(state is AuthFailure){
-                showSnackBar(context , state.message);
-              }
               if( state is AuthLoading){
                 return const Loader();
               }
@@ -132,7 +112,7 @@ class _SignupPageState extends State<SignupPage> {
             },
           ),
         ),
-      ),
-    );
+      );
+    
   }
 }

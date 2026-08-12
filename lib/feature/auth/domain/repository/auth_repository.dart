@@ -1,7 +1,7 @@
 
 
 import 'package:flutter_project/core/error/failures.dart';
-import 'package:flutter_project/feature/auth/domain/entities/user.dart';
+import 'package:flutter_project/core/common/entities/user.dart';
 import 'package:fpdart/fpdart.dart';
 
 abstract interface class AuthRepository {
@@ -14,4 +14,5 @@ abstract interface class AuthRepository {
     required String email,
     required String password,
   });
+  Future<Either<Failures , User>> currentUser();
 }
