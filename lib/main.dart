@@ -3,6 +3,7 @@ import 'package:flutter_project/core/common/cubits/app_user/app_user_cubit.dart'
 import 'package:flutter_project/core/theme/theme.dart';
 import 'package:flutter_project/feature/auth/presentation/bloc/auth_bloc.dart';
 import 'package:flutter_project/feature/auth/presentation/pages/login_page.dart';
+import 'package:flutter_project/feature/blog/presentation/bloc/blog_bloc.dart';
 import 'package:flutter_project/feature/blog/presentation/pages/blog_page.dart';
 import 'package:flutter_project/init_dependencies.dart';
 
@@ -20,6 +21,7 @@ void main() async {
       providers: [
         BlocProvider(create: (_) => serviceLocator<AuthBloc>()),
         BlocProvider(create: (_) => serviceLocator<AppUserCubit>()),
+        BlocProvider(create: (_) => serviceLocator<BlogBloc>()),
       ],
       child: const MyApp(),
     ),
